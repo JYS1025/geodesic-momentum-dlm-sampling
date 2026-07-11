@@ -144,9 +144,23 @@ and recovers the extrapolated distribution by
 \widehat z_i=\widehat u_i^{\odot 2}.
 ```
 
-Whenever $\lVert[e_i]_+\rVert_2>0$, the recovered vector is a valid
-categorical distribution because it is nonnegative and
-$\sum_k\widehat z_{i,k}=\lVert\widehat u_i\rVert_2^2=1$.
+Whenever the positive part is nonzero,
+
+```math
+\lVert[e_i]_+\rVert_2>0,
+```
+
+the recovered vector is a valid categorical distribution because it is
+nonnegative and normalized:
+
+```math
+\sum_k\widehat z_{i,k}
+=
+\lVert\widehat u_i\rVert_2^2
+=
+1.
+```
+
 This projection is a practical domain correction, not part of the exact
 Fisher--Rao geodesic.
 
