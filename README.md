@@ -27,15 +27,15 @@ ODE solver, and no second-order convergence claim is made.
 At reverse index $i$, let $z_i\in\Delta^{V-1}$ denote a categorical
 distribution for one batch element and token position:
 
-$$
+```math
 z_i =
 \begin{cases}
 p_{\theta,t_i}(\cdot\mid x_{t_i}), & \text{MDLM},\\[3pt]
-\operatorname{Normalize}\!\left(
+\mathrm{Normalize}\!\left(
 \widetilde q^{\mathrm{SEDD}}_{t_{i+1}\mid t_i}
 \right), & \text{SEDD}.
 \end{cases}
-$$
+```
 
 The sampler:
 
@@ -52,33 +52,33 @@ persistent prediction-space momentum.
 
 For the categorical simplex
 
-$$
+```math
 \Delta^{V-1}
 =
 \left\{
 p\in\mathbb{R}^{V}:
 p_k\geq 0,\ \sum_{k=1}^{V}p_k=1
 \right\},
-$$
+```
 
 the Fisher--Rao metric on its interior is
 
-$$
+```math
 g_p(v,w)=\sum_{k=1}^{V}\frac{v_kw_k}{p_k}.
-$$
+```
 
 The elementwise map $\Psi(p)=2\sqrt p$ is an isometry from the simplex
 interior to the positive orthant of the sphere of radius two. The implementation
 uses the equivalent unit-sphere coordinate
 
-$$
+```math
 u(p)=\sqrt p,\qquad \lVert u(p)\rVert_2=1.
-$$
+```
 
-For $p,q\in\operatorname{int}(\Delta^{V-1})$, the spherical angle and
+For $p,q\in\mathrm{int}(\Delta^{V-1})$, the spherical angle and
 Fisher--Rao distance are
 
-$$
+```math
 \omega(p,q)
 =
 \arccos\langle\sqrt p,\sqrt q\rangle
@@ -86,7 +86,7 @@ $$
 \arccos\left(\sum_k\sqrt{p_kq_k}\right),
 \qquad
 d_{\mathrm{FR}}(p,q)=2\omega(p,q).
-$$
+```
 
 The distance formula extends continuously to the closed simplex, although
 boundary points with zero probability are not smooth points of the
@@ -99,50 +99,50 @@ $\widehat u_{i-1}$ the previous extrapolated coordinate. With
 $\omega_i=\arccos\langle\widehat u_{i-1},u_i\rangle$, the update continues
 spherical linear interpolation beyond its second endpoint:
 
-$$
+```math
 e_i
 =
-\operatorname{Slerp}
+\mathrm{Slerp}
 \left(\widehat u_{i-1},u_i;1+\alpha_i\right)
 =
 \frac{\sin(-\alpha_i\omega_i)}{\sin\omega_i}\widehat u_{i-1}
 +
 \frac{\sin((1+\alpha_i)\omega_i)}{\sin\omega_i}u_i.
-$$
+```
 
 For distinct, non-antipodal points,
 
-$$
-\operatorname{Slerp}(a,b;1+\alpha)
+```math
+\mathrm{Slerp}(a,b;1+\alpha)
 =
-\operatorname{Exp}_b\!\left[-\alpha\operatorname{Log}_b(a)\right].
-$$
+\mathrm{Exp}_b\!\left[-\alpha\mathrm{Log}_b(a)\right].
+```
 
 The unprojected update therefore follows the same great circle from $a$
 through $b$ for an additional fraction $\alpha$. When $a=b$, it is
 defined by the continuous extension
-$\operatorname{Slerp}(a,a;\tau)=a$.
+$\mathrm{Slerp}(a,a;\tau)=a$.
 
 ### Positive-orthant projection
 
 Great-circle extrapolation can leave the nonnegative orthant. The sampler
 applies
 
-$$
-\operatorname{Proj}_{+}(e)
+```math
+\mathrm{Proj}_{+}(e)
 =
 \frac{[e]_+}{\lVert[e]_+\rVert_2},
 \qquad
 [e]_{+,k}=\max(e_k,0),
-$$
+```
 
 and recovers the extrapolated distribution by
 
-$$
-\widehat u_i=\operatorname{Proj}_{+}(e_i),
+```math
+\widehat u_i=\mathrm{Proj}_{+}(e_i),
 \qquad
 \widehat z_i=\widehat u_i^{\odot 2}.
-$$
+```
 
 Whenever $\lVert[e_i]_+\rVert_2>0$, the recovered vector is a valid
 categorical distribution because it is nonnegative and
@@ -155,28 +155,28 @@ Fisher--Rao geodesic.
 For a descending reverse grid $t_0>t_1>\cdots>t_N$, define
 $h_i=t_i-t_{i+1}>0$. The extrapolation coefficient is
 
-$$
+```math
 \alpha_i=c_i\frac{h_i}{2h_{i-1}},
 \qquad
 \alpha_0=0.
-$$
+```
 
 The archived SEDD configuration uses $c_i=1$. MDLM uses
 
-$$
+```math
 c_i
 =
 c\min\left(1,\frac{h_i}{h_{\mathrm{ref}}}\right),
 \qquad
 c=1,\quad h_{\mathrm{ref}}=\frac{1}{50}.
-$$
+```
 
 For fixed $\alpha$ and small spherical angle,
 
-$$
-\operatorname{Slerp}(a,b;1+\alpha)
+```math
+\mathrm{Slerp}(a,b;1+\alpha)
 =(1+\alpha)b-\alpha a+O(\omega^2).
-$$
+```
 
 When $c_i=1$ and $r_i=h_i/h_{i-1}$, the leading coefficients are
 $(1+r_i/2,-r_i/2)$, matching variable-step Adams--Bashforth two-step
@@ -193,7 +193,7 @@ $p_{\theta,t}(\cdot\mid x_t)$. Geodesic momentum replaces it with
 $\widehat z_i$ before the absorbing reverse transition is formed. For a
 masked token and reverse step $t>s$,
 
-$$
+```math
 \widetilde q^{\mathrm{MDLM}}_{s\mid t}(k\mid x_t=\mathtt m)
 =
 \begin{cases}
@@ -202,7 +202,7 @@ m(s), & k=\mathtt m,
 \end{cases}
 \qquad
 m(t)=1-e^{-\sigma(t)}.
-$$
+```
 
 Already unmasked tokens remain unchanged. Model inputs therefore remain
 discrete token indices throughout sampling.
@@ -212,14 +212,14 @@ discrete token indices throughout sampling.
 SEDD forms analytic reverse-transition weights from its staggered concrete
 score and transported forward kernel:
 
-$$
+```math
 \widetilde q^{\mathrm{SEDD}}_{s\mid t}
 =
 \mathcal{S}_{\Delta\sigma}\!\left(r_\theta(x_t,t)\right)
 \odot K_{\Delta\sigma}(x_t,\cdot),
 \qquad
 \Delta\sigma=\sigma(t)-\sigma(s).
-$$
+```
 
 Geodesic momentum is applied to the normalized transition, not to the score
 vector itself. The squared extrapolated coordinate is then sampled with the
@@ -284,13 +284,13 @@ predictions on the boundary, where the Fisher--Rao metric is singular.
 The document evaluates GPT-2 generative perplexity and unigram Jensen--Shannon
 divergence at six reverse-step counts. Define
 
-$$
+```math
 \mathrm{Gain}_{\mathrm{PPL}}
 =
 100\frac{\mathrm{PPL}_{\mathrm{baseline}}
 -\mathrm{PPL}_{\mathrm{geodesic}}}
 {\mathrm{PPL}_{\mathrm{baseline}}},
-$$
+```
 
 so positive values favor geodesic momentum.
 
