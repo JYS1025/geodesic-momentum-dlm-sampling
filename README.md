@@ -7,9 +7,9 @@ into an otherwise unchanged MDLM or SEDD reverse sampler.
 
 The method requires no retraining and does not modify the model architecture,
 training objective, or checkpoint format. This repository contains the
-standalone sampling extension, benchmark tooling, document source, and archived
-MDLM and SEDD results. It does not vendor the upstream implementation or
-distribute model checkpoints.
+standalone sampling extension, benchmark tooling, and archived MDLM and SEDD
+results. It does not vendor the upstream implementation or distribute model
+checkpoints.
 
 This is an independent research extension, not an official MDLM or SEDD
 release.
@@ -309,8 +309,6 @@ so positive values favor geodesic momentum.
 | SEDD | 256 | 59.954 | 63.276 | -5.54% |
 | SEDD | 512 | 51.695 | 50.903 | +1.53% |
 
-![Perplexity across reverse-step counts](paper/figures/quality_curves.png)
-
 MDLM improves at 10--100 steps and approaches the baseline at higher step
 counts. SEDD improves at 10--50 steps, degrades at 100--256 steps, and shows a
 small improvement at 512 steps. Jensen--Shannon divergence is mixed for both
@@ -328,11 +326,6 @@ The original files, additional metrics, and checksum instructions are in
 │   ├── mdlm.py                   # MDLM geodesic sampler
 │   └── sedd.py                   # SEDD geodesic sampler
 ├── benchmarks/benchmark.py       # baseline/geodesic benchmark runner
-├── paper/
-│   ├── main.tex                  # English document
-│   ├── main_ko.tex               # Korean review translation
-│   ├── make_figures.py           # figure generation from archived CSV files
-│   └── figures/
 ├── results/
 │   ├── mdlm/                     # archived MDLM outputs
 │   ├── sedd/                     # archived SEDD outputs
@@ -341,8 +334,6 @@ The original files, additional metrics, and checksum instructions are in
 ├── RESULTS.md                    # archived result summary
 └── THIRD_PARTY_NOTICES.md        # upstream attribution
 ~~~
-
-Compiled PDF documents are local build artifacts and are excluded from Git.
 
 ## Installation
 
@@ -451,15 +442,6 @@ Verify the archived results:
 cd results
 shasum -a 256 -c SHA256SUMS
 ~~~
-
-Regenerate the document figure from the archived CSV files:
-
-~~~bash
-cd paper
-python make_figures.py
-~~~
-
-Figure generation reads existing result files and does not run model inference.
 
 ## License and attribution
 

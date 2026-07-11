@@ -8,3 +8,4 @@ build_ko/
 dist/
 outputs/
 *.pdf
+paper/
